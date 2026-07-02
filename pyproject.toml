@@ -1,0 +1,28 @@
+[project]
+name = "pdf-study-agent"
+version = "0.1.0"
+description = "Local PDF study agent with Ollama"
+requires-python = ">=3.11"
+dependencies = [
+    "PyPDF2>=3.0",
+    "requests>=2.31",
+    "rich>=13.0",
+    "pydantic>=2.0",
+]
+
+[project.scripts]
+pdf-study = "pdf_study_agent.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pdf_study_agent*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
